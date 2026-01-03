@@ -1,0 +1,88 @@
+CONTENTS OF THE DISKETTE, USER GUIDE  AND INSTRUCTIONS FOR PREPARING
+DATA FOR INPUT FILE
+
+
+
+1. CONTENTS OF THE DISKETTE
+
+
+This diskette contains two directories. The first directory, named TWOD, 
+contains a source code for a program for 2-dimensional analysis of cable 
+structures (CABLE2.FOR), an executable program file (CABLE2.EXE), three 
+example input data files (CB21IN, CB22IN and CB23IN) and their corresponding 
+ouput files which contain the results (OUT21, OUT22 and OUT23).
+
+The results reported in appendix II have been obtained from input files
+CB21IN and CB22IN, and output files OUT21 and OUT22, respectively. The 
+input file CB23IN contain the information for the same cable truss as in
+appendix II, where now the load case represents downward vertical point loads
+with magnitude of 0.138 kN each applied at all the nodes on the bottom 
+cable.
+
+The second directory is named THREED and contains a source code for 
+a program for analysis of 3-dimensional cable structures (CABLE3.FOR), an 
+executable program file (CABLE3.EXE), four example input files (CB31IN, 
+CB32IN, CB33IN and CB34IN) and their corresponding output files which
+contain the results (OUT31, OUT32, OUT33 and OUT34).
+
+The results reported in appendix III have been obtained from input files
+CB31IN and CB32IN, and output files OUT21 and OUT22, respectively. The 
+input file CB33IN and CB34IN contain the information for the same hypar 
+roof as in appendix III, except now the loading case for input file CB33IN 
+consists of a load of 0.22 kips applied vertically downwards at node 21, 
+while load case for input file CB34IN consists of a load of 0.22 kips 
+applied vertically downward at the central node 43. Their corresponding 
+results are in output files OUT33 and OUT34, respectively.
+
+
+
+2. USER GUIDE
+
+In order to run the programs in this diskette, type program name CABLE2 
+or CABLE3, respectively, specifying the required path as neccessary. 
+The program will prompt for an input filename which has to be entered 
+by the user. This file must be prepared beforehand as described below in  
+section '3. DATA FOR INPUT FILE' for 3-dimensional problems. An input file 
+for 2-dimensional problems has a similar structure, except here all 
+quantities related to the third coordinate axis are left out.
+
+Immediately after entering an input file name and pressing the RETURN key,
+a prompt requesting for an output file name will appear. The user will
+enter an output filename of his choice which will contain the results 
+of the analysis. 
+
+The source code provided can be modified as desired by the user.
+
+
+3. DATA FOR INPUT FILE
+
+The first lines of data contain the total number of joints, total number of
+members, total number of loaded joints and total number of support joints 
+in the given order.
+
+The next group of lines, which is equal to the number of joints, each contain 
+the following data items in the given order - X, Y and Z-coordinates of the
+particular node. The data are arranged consecutively from node 1 to the last 
+node.
+
+The following group of lines, which is equal to the number of members, each 
+contain the first and second node numbers of each element, followed by 
+axial stiffness (EA) of the element. These data items are also entered 
+consecutively from element 1 to the last element.
+
+The following group of lines, which is equal to twice the number of loaded 
+nodes, each pair of lines contain the loaded node number on the first line, 
+followed by the X, Y and Z-component of the applied load on the second
+line, for all the loaded nodes starting from lowest numbered loaded node 
+increasing up to the highest numbered loaded node.
+
+The following group of lines, which is equal to twice the number of support 
+nodes, each pair of lines contain the support node number on the first line,
+followed by codes for X, Y and Z-restraint on the second line, for all 
+the support nodes, starting from the lowest numbered support node 
+increasing up to the highest numbered support node.
+
+Th final group of lines, each contain the value of a pretension force in
+a member, arranged consecutively from first member to the last member.
+
+
